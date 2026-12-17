@@ -1,0 +1,44 @@
+\NeedsTeXFormat{LaTeX2e}
+\ProvidesPackage{vaultex}[2026/12/16 VaulteX shared colours, fonts and macros]
+
+\RequirePackage{xcolor}
+
+% \vaultexpalette{dark}{mid}{light} takes three HTML hex codes.
+\newcommand*\vaultexpalette[3]{%
+  \definecolor{vxdark}{HTML}{#1}%
+  \definecolor{vxmid}{HTML}{#2}%
+  \definecolor{vxlight}{HTML}{#3}%
+  \colorlet{vxtint}{vxlight!35!white}%
+  \colorlet{vxaccent}{vxmid!70!vxdark}%
+  \colorlet{vxtext}{black!82!vxdark}%
+  \colorlet{vxmuted}{vxdark!65!white}%
+}
+
+\DeclareOption{lagoon}{\vaultexpalette{142F39}{3E8576}{D9E9AF}}
+\DeclareOption{moss}{\vaultexpalette{16423C}{6C8D55}{F4DE6E}}
+\DeclareOption{iris}{\vaultexpalette{1B1D4A}{6A5ACD}{D4D0F7}}
+\DeclareOption{burgundy}{\vaultexpalette{3B0D18}{912338}{F3DFC1}}
+\DeclareOption*{\PackageWarning{vaultex}{Unknown option `\CurrentOption'}}
+\ExecuteOptions{lagoon}
+\ProcessOptions\relax
+
+\RequirePackage[T1]{fontenc}
+\RequirePackage{XCharter}
+\RequirePackage[book,semibold,lining,scale=0.94]{FiraSans}
+\RequirePackage{amsmath}
+\RequirePackage[xcharter,vvarbb]{newtxmath}
+\RequirePackage{graphicx}
+\RequirePackage{booktabs}
+
+\renewcommand\figurename{Fig.}
+
+% Two-tone accent rule used across all templates: \vxrule{width}{thickness}
+\newcommand*\vxrule[2]{%
+  \leavevmode
+  {\color{vxmid}\rule{\dimexpr(#1)*16/100\relax}{#2}}%
+  {\color{vxlight}\rule{\dimexpr(#1)*84/100\relax}{#2}}%
+}
+
+\newcommand\eq[1]{\begin{equation*}\begin{aligned}#1\end{aligned}\end{equation*}}
+
+\endinput

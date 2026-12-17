@@ -1,0 +1,133 @@
+\NeedsTeXFormat{LaTeX2e}
+\ProvidesPackage{beamerthemevaultexposter}[2026/12/16 VaulteX poster theme]
+
+\DeclareOption*{\PassOptionsToPackage{\CurrentOption}{vaultex}}
+\ProcessOptions\relax
+
+\RequirePackage{vaultex}
+
+\renewcommand*\familydefault{\sfdefault}
+\usefonttheme{professionalfonts}
+\setbeamertemplate{navigation symbols}{}
+\setbeamersize{text margin left=0pt,text margin right=0pt}
+
+% ---- Colours ----------------------------------------------------------------
+\setbeamercolor{normal text}{fg=vxtext,bg=white}
+\setbeamercolor{structure}{fg=vxmid}
+\setbeamercolor{alerted text}{fg=vxaccent}
+\setbeamercolor{headline}{fg=white,bg=vxdark}
+\setbeamercolor{title in headline}{fg=white}
+\setbeamercolor{author in headline}{fg=vxlight}
+\setbeamercolor{institute in headline}{fg=vxlight}
+\setbeamercolor{headline rule}{bg=vxmid}
+\setbeamercolor{footline}{fg=vxlight,bg=vxdark}
+\setbeamercolor{block title}{fg=vxdark}
+\setbeamercolor{block body}{fg=vxtext}
+\setbeamercolor{block title alerted}{fg=white,bg=vxdark}
+\setbeamercolor{block body alerted}{fg=vxtext,bg=vxtint}
+\setbeamercolor{block title example}{fg=vxdark,bg=vxlight}
+\setbeamercolor{block body example}{fg=vxtext,bg=vxtint}
+\setbeamercolor{caption name}{fg=vxaccent}
+
+% ---- Fonts ------------------------------------------------------------------
+\setbeamerfont{title in headline}{size=\VeryHuge,series=\bfseries}
+\setbeamerfont{author in headline}{size=\LARGE}
+\setbeamerfont{institute in headline}{size=\Large}
+\setbeamerfont{footline}{size=\large}
+\setbeamerfont{block title}{size=\LARGE,series=\bfseries}
+\setbeamerfont{block body}{size=\normalsize}
+\setbeamerfont{caption}{size=\small}
+
+\setbeamertemplate{itemize item}{\raisebox{0.2ex}{\rule{0.4em}{0.4em}}}
+\setbeamertemplate{itemize subitem}{\textendash}
+\setbeamertemplate{enumerate item}{\insertenumlabel.}
+\setbeamertemplate{caption}[numbered]
+\setbeamertemplate{caption label separator}{.\enspace}
+
+% ---- Layout helpers ---------------------------------------------------------
+\newlength\sepwidth
+\newlength\colwidth
+\setlength\sepwidth{0.025\paperwidth}
+\setlength\colwidth{0.3\paperwidth}
+\newcommand\separatorcolumn{\begin{column}{\sepwidth}\end{column}}
+
+\newif\ifvx@logos
+\newlength\vx@titlewidth
+\newcommand\vx@logoleft{}
+\newcommand\vx@logoright{}
+\newcommand\vx@footer{}
+\newcommand\logoleft[1]{\vx@logostrue\renewcommand\vx@logoleft{#1}}
+\newcommand\logoright[1]{\vx@logostrue\renewcommand\vx@logoright{#1}}
+\newcommand\footercontent[1]{\renewcommand\vx@footer{#1}}
+
+% ---- Headline and footline --------------------------------------------------
+\setbeamertemplate{headline}{%
+  \ifvx@logos
+    \setlength\vx@titlewidth{0.62\paperwidth}%
+  \else
+    \setlength\vx@titlewidth{\dimexpr\paperwidth-6cm\relax}%
+  \fi
+  \begin{beamercolorbox}[wd=\paperwidth]{headline}%
+    \vskip2.5cm
+    \hbox to \paperwidth{%
+      \hskip3cm
+      \ifvx@logos\parbox[c]{0.14\paperwidth}{\raggedright\vx@logoleft}\hfill\fi
+      \parbox[c]{\vx@titlewidth}{%
+        \centering
+        {\usebeamerfont{title in headline}\usebeamercolor[fg]{title in headline}\inserttitle\par}%
+        \vskip1.2cm
+        {\usebeamerfont{author in headline}\usebeamercolor[fg]{author in headline}\insertauthor\par}%
+        \vskip0.5cm
+        {\usebeamerfont{institute in headline}\usebeamercolor[fg]{institute in headline}\insertinstitute\par}%
+      }%
+      \ifvx@logos\hfill\parbox[c]{0.14\paperwidth}{\raggedleft\vx@logoright}\fi
+      \hskip3cm
+    }%
+    \vskip2.5cm
+  \end{beamercolorbox}%
+  \begin{beamercolorbox}[wd=\paperwidth,ht=0.5cm,dp=0pt]{headline rule}\end{beamercolorbox}%
+}
+
+\setbeamertemplate{footline}{%
+  \begin{beamercolorbox}[wd=\paperwidth,ht=0.5cm,dp=0pt]{headline rule}\end{beamercolorbox}%
+  \ifx\vx@footer\@empty\else
+    \begin{beamercolorbox}[wd=\paperwidth,ht=2.5cm,dp=1.5cm,leftskip=3cm,rightskip=3cm]{footline}%
+      \usebeamerfont{footline}\vx@footer
+    \end{beamercolorbox}%
+  \fi
+}
+
+% ---- Blocks -----------------------------------------------------------------
+\setbeamertemplate{block begin}{%
+  \vskip2.2ex
+  {\usebeamerfont{block title}\usebeamercolor[fg]{block title}\insertblocktitle\par}%
+  \nointerlineskip\vskip0.6ex
+  \vxrule{\linewidth}{4pt}\par
+  \vskip1.2ex
+  \usebeamerfont{block body}\usebeamercolor[fg]{block body}\ignorespaces
+}
+\setbeamertemplate{block end}{\par\vskip1ex}
+
+\setbeamertemplate{block alerted begin}{%
+  \vskip2.2ex
+  \begin{beamercolorbox}[wd=\linewidth,sep=1.2ex,leftskip=1ex,rightskip=1ex]{block title alerted}%
+    \usebeamerfont{block title}\insertblocktitle
+  \end{beamercolorbox}%
+  \nointerlineskip
+  \begin{beamercolorbox}[wd=\linewidth,sep=1.5ex,leftskip=1ex,rightskip=1ex]{block body alerted}%
+    \usebeamerfont{block body}\ignorespaces
+}
+\setbeamertemplate{block alerted end}{\end{beamercolorbox}\vskip1ex}
+
+\setbeamertemplate{block example begin}{%
+  \vskip2.2ex
+  \begin{beamercolorbox}[wd=\linewidth,sep=1.2ex,leftskip=1ex,rightskip=1ex]{block title example}%
+    \usebeamerfont{block title}\insertblocktitle
+  \end{beamercolorbox}%
+  \nointerlineskip
+  \begin{beamercolorbox}[wd=\linewidth,sep=1.5ex,leftskip=1ex,rightskip=1ex]{block body example}%
+    \usebeamerfont{block body}\ignorespaces
+}
+\setbeamertemplate{block example end}{\end{beamercolorbox}\vskip1ex}
+
+\endinput

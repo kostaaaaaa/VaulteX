@@ -1,0 +1,96 @@
+\NeedsTeXFormat{LaTeX2e}
+\ProvidesPackage{vaultex-notes}[2026/12/16 VaulteX note layout]
+
+\DeclareOption*{\PassOptionsToPackage{\CurrentOption}{vaultex}}
+\ProcessOptions\relax
+
+\RequirePackage{vaultex}
+\RequirePackage[hmargin=1.2in,vmargin=1in,headsep=0.3in]{geometry}
+\RequirePackage{microtype}
+\RequirePackage{titlesec}
+\RequirePackage{fancyhdr}
+\RequirePackage{enumitem}
+\RequirePackage{caption}
+\RequirePackage{tcolorbox}
+\RequirePackage[numbers,sort&compress]{natbib}
+
+\AtBeginDocument{\color{vxtext}}
+\setlength\parindent{0pt}
+\setlength\parskip{0.6em}
+
+% ---- Title block ------------------------------------------------------------
+\newcommand\vx@notetype{Research Note}
+\newcommand\vx@affiliation{}
+\newcommand\vx@shorttitle{}
+\newcommand\notetype[1]{\renewcommand\vx@notetype{#1}}
+\newcommand\affiliation[1]{\renewcommand\vx@affiliation{#1}}
+\newcommand\shorttitle[1]{\renewcommand\vx@shorttitle{#1}}
+
+\renewcommand\maketitle{%
+  \ifx\vx@shorttitle\@empty\let\vx@shorttitle\@title\fi
+  \thispagestyle{empty}%
+  \begingroup
+    \raggedright\sffamily
+    {\small\bfseries\color{vxmid}\textls[150]{\MakeUppercase{\vx@notetype}}\par}%
+    \vskip0.5em
+    {\LARGE\bfseries\color{vxdark}\@title\par}%
+    \vskip0.9em
+    {\large\@author\par}%
+    \ifx\vx@affiliation\@empty\else
+      {\small\color{vxmuted}\vx@affiliation\par}%
+    \fi
+    {\small\color{vxmuted}\@date\par}%
+    \nointerlineskip\vskip0.9em
+    \vxrule{\linewidth}{1.5pt}\par
+  \endgroup
+  \vskip1.2em
+}
+
+\renewenvironment{abstract}{%
+  \begin{tcolorbox}[colback=vxtint,colframe=vxmid,boxrule=0pt,leftrule=3pt,
+    sharp corners,left=10pt,right=10pt,top=6pt,bottom=6pt]
+  \small
+  {\sffamily\bfseries\color{vxdark}Abstract\par}\vskip0.3em
+}{\end{tcolorbox}}
+
+% ---- Headings ---------------------------------------------------------------
+\titleformat{\section}{\sffamily\Large\bfseries\color{vxdark}}
+  {\color{vxmid}\thesection}{0.6em}{}
+\titleformat{\subsection}{\sffamily\large\bfseries\color{vxdark}}
+  {\color{vxmid}\thesubsection}{0.6em}{}
+\titleformat{\subsubsection}{\sffamily\normalsize\bfseries\color{vxdark}}
+  {\color{vxmid}\thesubsubsection}{0.6em}{}
+\titlespacing*{\section}{0pt}{1.4em}{0.2em}
+\titlespacing*{\subsection}{0pt}{1em}{0.1em}
+\titlespacing*{\subsubsection}{0pt}{0.8em}{0em}
+
+% ---- Running header ---------------------------------------------------------
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\sffamily\footnotesize\color{vxmuted}\vx@shorttitle}
+\fancyhead[R]{\sffamily\footnotesize\color{vxmuted}\thepage}
+\renewcommand\headrulewidth{0pt}
+
+% ---- Lists, captions, callouts ----------------------------------------------
+\setlist{itemsep=0.2em,topsep=0.2em}
+\setlist[itemize,1]{label=\textcolor{vxmid}{\raisebox{0.15ex}{\rule{0.4em}{0.4em}}}}
+\setlist[itemize,2]{label=\textcolor{vxmid}{\textendash}}
+\setlist[enumerate,1]{label=\textcolor{vxmid}{\sffamily\bfseries\arabic*.}}
+
+\DeclareCaptionFont{vxlabel}{\sffamily\bfseries\color{vxaccent}}
+\captionsetup{font=small,labelfont=vxlabel,labelsep=period}
+
+\newtcolorbox{callout}[1][]{%
+  colback=vxtint,colframe=vxmid,boxrule=0pt,leftrule=3pt,sharp corners,
+  left=10pt,right=10pt,top=6pt,bottom=6pt,
+  fonttitle=\sffamily\bfseries,coltitle=vxdark,
+  attach title to upper={\par\vskip0.3em},#1}
+
+% ---- Bibliography and links -------------------------------------------------
+\renewcommand\bibfont{\small}
+\setlength\bibsep{0.25em}
+
+\RequirePackage{hyperref}
+\hypersetup{colorlinks,linkcolor=vxaccent,citecolor=vxaccent,urlcolor=vxaccent}
+
+\endinput

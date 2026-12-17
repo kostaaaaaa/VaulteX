@@ -1,14 +1,15 @@
-name: Build and Publish PDFs
+name: Build PDFs
 
 on:
+  pull_request:
+    branches: [main]
   push:
-    branches: [ "main" ]
+    branches: [main]
     paths-ignore:
       - 'output/**'
 
 permissions:
-  contents: write
-  pull-requests: write
+  contents: read
 
 jobs:
   compile:
@@ -16,23 +17,20 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        folder:
-          - resume
-          - quick-note
-          - presentation
-          - poster
+        folder: [resume, quick-note, presentation, poster]
 
     steps:
       - name: Check out repository
         uses: actions/checkout@v4
 
-      - name: Compile LaTeX document
+      - name: Compile ${{ matrix.folder }}
         uses: xu-cheng/latex-action@v3
         with:
           root_file: ${{ matrix.folder }}.tex
           working_directory: ${{ matrix.folder }}
 
-      - name: Upload temporary PDF artifact
+      - name: Upload PDF
+        if: github.event_name == 'push'
         uses: actions/upload-artifact@v4
         with:
           name: pdf-${{ matrix.folder }}
@@ -40,25 +38,29 @@ jobs:
           if-no-files-found: error
 
   publish:
+    if: github.event_name == 'push'
     needs: compile
     runs-on: ubuntu-latest
-    
+    permissions:
+      contents: write
+      pull-requests: write
+
     steps:
       - name: Check out repository
         uses: actions/checkout@v4
 
-      - name: Download all compiled PDFs
+      - name: Download compiled PDFs
         uses: actions/download-artifact@v4
         with:
           pattern: pdf-*
           path: output/
           merge-multiple: true
 
-      - name: Create Pull Request with PDFs
+      - name: Open pull request with PDFs
         uses: peter-evans/create-pull-request@v6
         with:
-          commit-message: "Auto-update compiled LaTeX PDFs"
-          title: "Update compiled LaTeX PDFs"
-          body: "This PR automatically updates the compiled LaTeX PDFs."
-          branch: "update-pdfs"
-          base: "main"
+          commit-message: Auto-update compiled LaTeX PDFs
+          title: Update compiled LaTeX PDFs
+          body: This PR automatically updates the compiled LaTeX PDFs.
+          branch: update-pdfs
+          base: main

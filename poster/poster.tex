@@ -1,26 +1,20 @@
 \documentclass[final]{beamer}
-
 \usepackage[orientation=landscape,size=a0,scale=1.4]{beamerposter}
-\usetheme{gemini}
+\usetheme[lagoon]{vaultexposter}
 
-\usepackage{amsmath,amssymb}
 \usepackage[version=4]{mhchem}
-\usepackage{booktabs}
 \usepackage{siunitx}
-\usepackage{graphicx}
-\usepackage{tikz}
 \usepackage{pgfplots}
+\usepackage{qrcode}
 \pgfplotsset{compat=1.18}
-
-\newlength{\sepwidth}
-\newlength{\colwidth}
-\setlength{\sepwidth}{0.02\paperwidth}
-\setlength{\colwidth}{0.30\paperwidth}
-\newcommand{\separatorcolumn}{\begin{column}{\sepwidth}\end{column}}
 
 \title{Quantum Transport in Topological Insulator Thin Films}
 \author{Jane Doe \and John Smith \and Advisor Name}
 \institute{Department of Physics, University of Example}
+\footercontent{%
+  jane.doe@example.edu\hfill
+  \textbf{Conference Name 2026}\hfill
+  example.edu/tiqt}
 
 \begin{document}
 \begin{frame}[t]
@@ -34,8 +28,8 @@
     time-reversal symmetry, while the bulk remains insulating. These states
     are promising for spintronics and low-dissipation electronics.
     \begin{itemize}
-      \item Bulk band gap: \SI{0.3}{\electronvolt}
-      \item Dirac surface states with spin-momentum locking
+      \item Bulk band gap of \SI{0.3}{\electronvolt}
+      \item Dirac surface states with spin--momentum locking
       \item Robust against non-magnetic disorder
     \end{itemize}
   \end{block}
@@ -46,25 +40,15 @@
       H = \hbar v_F (\sigma_x k_y - \sigma_y k_x),
     \end{equation}
     where $v_F \approx \SI{5e5}{\meter\per\second}$ and $\sigma_i$ are
-    Pauli matrices. The resulting Dirac cone is shown in Fig.~\ref{fig:cone}.
-  \end{block}
-
-\end{column}
-
-\separatorcolumn
-\begin{column}{\colwidth}
-
-  \begin{block}{Methods}
-    Thin films (\SI{5}{}--\SI{20}{\nano\meter}) were grown by MBE on
-    \ce{Al2O3}(0001). Transport measurements were performed in a
-    dilution refrigerator down to \SI{20}{\milli\kelvin}.
-  \end{block}
-
-  \begin{block}{Results}
+    Pauli matrices. The resulting linear dispersion
+    \begin{equation}
+      E_\pm(\mathbf{k}) = \pm \hbar v_F \lvert\mathbf{k}\rvert
+    \end{equation}
+    forms the Dirac cone sketched in Fig.~\ref{fig:cone}.
     \begin{figure}
       \centering
-      \includegraphics{example-image-a}
-      \caption{Longitudinal conductivity vs.\ temperature.}
+      \includegraphics[width=0.7\linewidth]{example-image-b}
+      \caption{Surface-state Dirac cone inside the bulk gap.}
       \label{fig:cone}
     \end{figure}
   \end{block}
@@ -74,10 +58,63 @@
 \separatorcolumn
 \begin{column}{\colwidth}
 
+  \begin{block}{Methods}
+    Thin films were grown by MBE on \ce{Al2O3}(0001) and measured in a
+    dilution refrigerator down to \SI{20}{\milli\kelvin}.
+    \begin{table}
+      \centering
+      \begin{tabular}{l S[table-format=2.0] S[table-format=3.0] S[table-format=1.2]}
+        \toprule
+        Sample & {$t$ (\si{\nano\meter})} & {$\mu$ (\si{\centi\meter\squared\per\volt\per\second})} & {$n$ (\SI{e13}{\per\centi\meter\squared})} \\
+        \midrule
+        A & 5  & 420 & 1.10 \\
+        B & 10 & 610 & 0.85 \\
+        C & 20 & 780 & 0.62 \\
+        \bottomrule
+      \end{tabular}
+      \caption{Film thickness, mobility and carrier density.}
+    \end{table}
+  \end{block}
+
+  \begin{block}{Results}
+    \begin{figure}
+      \centering
+      \begin{tikzpicture}
+        \begin{axis}[
+            scale only axis, width=0.82\linewidth, height=0.62\linewidth,
+            xmode=log, xlabel={$T$ (\si{\kelvin})},
+            ylabel={$\sigma_{xx}$ ($e^2/h$)}, ytick distance=2,
+            grid=major, grid style={vxlight},
+            axis line style={vxdark}, tick style={vxdark},
+            legend pos=south east, legend cell align=left,
+            legend style={draw=none, fill=none},
+            every axis plot/.append style={line width=4pt},
+          ]
+          \addplot[vxdark, domain=0.02:10, samples=60] {12 + 0.9*ln(x)};
+          \addplot[vxmid, domain=0.02:10, samples=60] {10 + 0.6*ln(x)};
+          \addplot[vxmid!50!vxlight, domain=0.02:10, samples=60] {8 + 0.3*ln(x)};
+          \legend{Sample A, Sample B, Sample C}
+        \end{axis}
+      \end{tikzpicture}
+      \caption{Longitudinal conductivity versus temperature.}
+      \label{fig:sigma}
+    \end{figure}
+  \end{block}
+
+\end{column}
+
+\separatorcolumn
+\begin{column}{\colwidth}
+
+  \begin{alertblock}{Key Result}
+    Surface transport dominates above \SI{50}{\milli\kelvin} in every film,
+    with a logarithmic correction set by weak antilocalization.
+  \end{alertblock}
+
   \begin{block}{Discussion}
-    The data are consistent with weak antilocalization from strong
-    spin-orbit coupling. Deviations below \SI{50}{\milli\kelvin} suggest
-    bulk leakage, which we attribute to inadvertent doping.
+    The data in Fig.~\ref{fig:sigma} are consistent with weak antilocalization
+    from strong spin--orbit coupling. Deviations below \SI{50}{\milli\kelvin}
+    suggest bulk leakage, which we attribute to inadvertent doping.
   \end{block}
 
   \begin{block}{Conclusions}
@@ -95,6 +132,17 @@
       \item X.-L. Qi and S.-C. Zhang, Rev.\ Mod.\ Phys.\ \textbf{83}, 1057 (2011).
     \end{enumerate}
   \end{block}
+
+  \begin{exampleblock}{Read the Preprint}
+    \begin{columns}[c]
+      \begin{column}{0.6\linewidth}
+        Scan for the full paper, data and analysis code.
+      \end{column}
+      \begin{column}{0.3\linewidth}
+        \raggedleft\qrcode[height=5cm]{https://example.edu/tiqt}
+      \end{column}
+    \end{columns}
+  \end{exampleblock}
 
 \end{column}
 \separatorcolumn

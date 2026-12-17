@@ -1,0 +1,175 @@
+\NeedsTeXFormat{LaTeX2e}
+\ProvidesPackage{beamerthemevaultex}[2026/12/16 VaulteX slide theme]
+
+\DeclareOption*{\PassOptionsToPackage{\CurrentOption}{vaultex}}
+\ProcessOptions\relax
+
+\RequirePackage{vaultex}
+\RequirePackage{tikz}
+\RequirePackage{etoolbox}
+
+\renewcommand*\familydefault{\sfdefault}
+\usefonttheme{professionalfonts}
+\setbeamertemplate{navigation symbols}{}
+\setbeamersize{text margin left=9mm,text margin right=9mm}
+
+% ---- Colours ----------------------------------------------------------------
+\setbeamercolor{normal text}{fg=vxtext,bg=white}
+\setbeamercolor{structure}{fg=vxmid}
+\setbeamercolor{alerted text}{fg=vxaccent}
+\setbeamercolor{frametitle}{fg=vxdark}
+\setbeamercolor{framesubtitle}{fg=vxmuted}
+\setbeamercolor{title}{fg=vxdark}
+\setbeamercolor{subtitle}{fg=vxmid}
+\setbeamercolor{author}{fg=vxtext}
+\setbeamercolor{institute}{fg=vxmuted}
+\setbeamercolor{date}{fg=vxmuted}
+\setbeamercolor{section title}{fg=vxdark}
+\setbeamercolor{section number}{fg=vxmid}
+\setbeamercolor{section in toc}{fg=vxdark}
+\setbeamercolor{progress bar}{fg=vxmid,bg=vxlight}
+\setbeamercolor{footline}{fg=vxmuted}
+\setbeamercolor{block title}{fg=white,bg=vxdark}
+\setbeamercolor{block body}{fg=vxtext,bg=vxtint}
+\setbeamercolor{block title alerted}{fg=vxdark,bg=vxlight}
+\setbeamercolor{block body alerted}{fg=vxtext,bg=vxtint}
+\setbeamercolor{block title example}{fg=white,bg=vxmid}
+\setbeamercolor{block body example}{fg=vxtext,bg=vxtint}
+\setbeamercolor{caption name}{fg=vxaccent}
+\setbeamercolor{bibliography item}{fg=vxmid}
+\setbeamercolor{bibliography entry author}{fg=vxtext}
+\setbeamercolor{bibliography entry title}{fg=vxtext}
+\setbeamercolor{bibliography entry location}{fg=vxmuted}
+\setbeamercolor{bibliography entry note}{fg=vxmuted}
+
+% ---- Fonts ------------------------------------------------------------------
+\setbeamerfont{title}{size=\huge,series=\bfseries}
+\setbeamerfont{subtitle}{size=\large,series=\mdseries}
+\setbeamerfont{author}{size=\normalsize}
+\setbeamerfont{institute}{size=\small}
+\setbeamerfont{date}{size=\small}
+\setbeamerfont{frametitle}{size=\Large,series=\bfseries}
+\setbeamerfont{framesubtitle}{size=\normalsize}
+\setbeamerfont{section title}{size=\huge,series=\bfseries}
+\setbeamerfont{section number}{size=\large,series=\bfseries}
+\setbeamerfont{block title}{series=\bfseries}
+\setbeamerfont{caption}{size=\footnotesize}
+\setbeamerfont{footline}{size=\tiny}
+
+% ---- Lists, captions, bibliography -----------------------------------------
+\setbeamertemplate{itemize item}{\raisebox{0.2ex}{\rule{0.42em}{0.42em}}}
+\setbeamertemplate{itemize subitem}{\textendash}
+\setbeamertemplate{itemize subsubitem}{\textendash}
+\setbeamertemplate{enumerate item}{\insertenumlabel.}
+\setbeamertemplate{enumerate subitem}{\insertenumlabel.\insertsubenumlabel}
+\setbeamertemplate{caption}[numbered]
+\setbeamertemplate{caption label separator}{.\enspace}
+\setbeamertemplate{bibliography item}{[\theenumiv]}
+\setbeamertemplate{blocks}[default]
+
+\setbeamertemplate{section in toc}{%
+  \leavevmode{\usebeamercolor[fg]{section number}\bfseries\inserttocsectionnumber}%
+  \enspace\inserttocsection\par}
+\setbeamertemplate{subsection in toc}{%
+  \leavevmode\hspace*{1.3em}{\small\color{vxmuted}\inserttocsubsection}\par}
+
+% ---- Frame chrome -----------------------------------------------------------
+\newlength\vx@barheight
+\setlength\vx@barheight{2pt}
+\newcommand*\vx@progress{%
+  \dimexpr\ifnum\insertframenumber<\inserttotalframenumber
+    \paperwidth*\insertframenumber/\inserttotalframenumber
+  \else\paperwidth\fi\relax}
+
+\setbeamertemplate{headline}{%
+  \usebeamercolor{progress bar}%
+  \hbox{%
+    {\color{progress bar.fg}\vrule width \vx@progress height \vx@barheight}%
+    {\color{progress bar.bg}\vrule width \dimexpr\paperwidth-\vx@progress\relax height \vx@barheight}%
+  }%
+}
+
+\setbeamertemplate{frametitle}{%
+  \nointerlineskip\vskip4mm
+  \begin{beamercolorbox}[wd=\paperwidth,leftskip=9mm,rightskip=9mm]{frametitle}%
+    \usebeamerfont{frametitle}\insertframetitle\par
+    \ifx\insertframesubtitle\@empty\else
+      \vskip0.15em
+      {\usebeamerfont{framesubtitle}\usebeamercolor[fg]{framesubtitle}\insertframesubtitle\par}%
+    \fi
+    \nointerlineskip\vskip0.45em
+    \vxrule{\dimexpr\paperwidth-18mm\relax}{1pt}\par
+    \vskip1mm
+  \end{beamercolorbox}%
+}
+
+\setbeamertemplate{footline}{%
+  \begin{beamercolorbox}[wd=\paperwidth,ht=3mm,dp=3mm,leftskip=9mm,rightskip=9mm]{footline}%
+    \usebeamerfont{footline}%
+    \insertshortauthor\enspace\textbar\enspace\insertshorttitle
+    \hfill\insertframenumber\,/\,\inserttotalframenumber
+  \end{beamercolorbox}%
+}
+
+% ---- Title, section and standout frames -------------------------------------
+\setbeamertemplate{title page}{%
+  \begin{tikzpicture}[remember picture,overlay]
+    \fill[vxmid] (current page.south west) rectangle ([xshift=2mm]current page.north west);
+    \node[anchor=south east,inner sep=0pt] at ([xshift=-9mm,yshift=8mm]current page.south east)
+      {\inserttitlegraphic};
+  \end{tikzpicture}%
+  \vfill
+  \begin{minipage}{0.8\textwidth}
+    \raggedright
+    {\usebeamerfont{title}\usebeamercolor[fg]{title}\inserttitle\par}%
+    \ifx\insertsubtitle\@empty\else
+      \vskip0.6em
+      {\usebeamerfont{subtitle}\usebeamercolor[fg]{subtitle}\insertsubtitle\par}%
+    \fi
+    \nointerlineskip\vskip1.2em
+    \vxrule{0.6\textwidth}{1.5pt}\par
+    \vskip1em
+    {\usebeamerfont{author}\usebeamercolor[fg]{author}\insertauthor\par}%
+    \vskip0.3em
+    {\usebeamerfont{institute}\usebeamercolor[fg]{institute}\insertinstitute\par}%
+    \vskip0.3em
+    {\usebeamerfont{date}\usebeamercolor[fg]{date}\insertdate\par}%
+  \end{minipage}%
+  \vfill\vfill
+}
+
+\setbeamertemplate{section page}{%
+  \begin{minipage}{0.8\textwidth}
+    \raggedright
+    {\usebeamerfont{section number}\usebeamercolor[fg]{section number}%
+      \ifnum\insertsectionnumber<10 0\fi\insertsectionnumber\par}%
+    \vskip0.3em
+    {\usebeamerfont{section title}\usebeamercolor[fg]{section title}\insertsectionhead\par}%
+    \nointerlineskip\vskip0.9em
+    \vxrule{0.6\textwidth}{1.5pt}%
+  \end{minipage}%
+}
+
+\AtBeginSection{%
+  \begin{frame}[plain,c,noframenumbering]
+    \sectionpage
+  \end{frame}%
+}
+
+% [standout] frames: plain white, centred content, no chrome.
+\newif\ifvx@standout
+\define@key{beamerframe}{standout}[true]{%
+  \vx@standouttrue
+  \begingroup
+  \setkeys{beamerframe}{plain,c,noframenumbering}%
+  \setbeamercolor{normal text}{fg=vxdark}%
+  \setbeamercolor{alerted text}{fg=vxmid}%
+  \setbeamercolor{frametitle}{fg=vxdark}%
+  \usebeamercolor[fg]{normal text}%
+  \centering
+}
+\apptocmd{\beamer@reseteecodes}{%
+  \ifvx@standout\endgroup\vx@standoutfalse\fi
+}{}{}
+
+\endinput
